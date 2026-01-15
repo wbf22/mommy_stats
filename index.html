@@ -579,10 +579,9 @@
             }
 
             // center calendar on selected date
-            console.log(START_DATE);
-            START_DATE = time_less_date_from_calendar(document.getElementById("event_date_select"));
-            START_DATE = get_date_plus_days(START_DATE, - graph_canvas.width / 2 / GRAPH_DAY_WIDTH_PIXELS);
-            console.log(START_DATE);
+            START_DATE = get_start_date_to_center_on_date(
+                time_less_date_from_calendar(document.getElementById("event_date_select"))
+            );
 
             // update graph
             make_predictions(events, bb_temperatures);
@@ -1647,6 +1646,20 @@
         if (!bb_temperatures || bb_temperatures.length == 0) bb_temperatures = new Map();
         make_predictions(events, bb_temperatures);
         draw_graph(START_DATE, bb_temperatures, events);
+
+
+        function get_start_date_to_center_on_date(date) {
+            return get_date_plus_days(date, - graph_canvas.width / 2 / GRAPH_DAY_WIDTH_PIXELS);
+        }
+
+        event_date_select.addEventListener("change", () => {
+            const date = time_less_date_from_calendar(document.getElementById("event_date_select"));
+            
+            START_DATE = get_start_date_to_center_on_date(date);
+
+            draw_graph(START_DATE, bb_temperatures, events);
+
+        });
 
     </script>
 
